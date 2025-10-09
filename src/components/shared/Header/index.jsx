@@ -24,7 +24,7 @@ export default function Header() {
             </NavLink>
           </li>
           <li>
-            <NavLink to="/books" end className="nav-link px-2">
+            <NavLink to="/books" className="nav-link px-2">
               Book
             </NavLink>
           </li>
@@ -41,12 +41,16 @@ export default function Header() {
         </ul>
 
         <div className="col-md-3 text-end">
-          <button type="button" className="btn btn-outline-primary me-2">
-            Login
-          </button>
-          <button type="button" className="btn btn-primary">
-            Register
-          </button>
+          <NavLink to="/login">
+            <button type="button" className="btn btn-outline-primary me-2">
+              Login
+            </button>
+          </NavLink>
+          <NavLink to="/register">
+            <button type="button" className="btn btn-primary">
+              Register
+            </button>
+          </NavLink>
         </div>
       </header>
     </div>
