@@ -4,6 +4,7 @@ import Header from "../shared/Header";
 import Hero from "../shared/Hero";
 import ProductList from "../shared/ProductList";
 import Team from "../shared/Team";
+import Books from "./books";
 
 export default function Home() {
   return (
@@ -13,6 +14,8 @@ export default function Home() {
       <Hero />
 
       <ProductList />
+
+      {/* <Books/> */}
 
       <Team />
 

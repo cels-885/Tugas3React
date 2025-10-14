@@ -1,11 +1,77 @@
+import React, { useState } from "react";
+import initialBooks from "../../../Utils/books"; 
+
 export default function ProductList() {
+   const [books, setBooks] = useState(initialBooks);
+  //   const [books, setBooks] = useState(books);
+
+  const handleAddBook = () => {
+    const newBook = {
+      id: books.length + 1,
+      title: "Buku Baru",
+      author: "Penulis Baru",
+      year: 2024,
+      price: 99000,
+      description: "Deskripsi buku yang baru ditambahkan.",
+      image: "https://images-na.ssl-images-amazon.com/images/I/71aG+xDKSYL.jpg",
+    };
+    setBooks([...books, newBook]);
+  };
+
   return (
     <>
       <div className="container my-5">
+        <h2 className="pb-2 border-bottom fw-bold text-center">
+          Daftar Semua Buku
+        </h2>
+
+        <div className="d-flex justify-content-end">
+          <button className="btn btn-success mb-4" onClick={handleAddBook}>
+            Tambah Buku Baru
+          </button>
+        </div>
+
+        {books.length > 0 ? (
+          <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 mt-2">
+            {books.map((book) => (
+              <div className="col" key={book.id}>
+                <div className="card shadow-sm h-100">
+                  <img
+                    src={book.image}
+                    alt={book.title}
+                    className="card-img-top book-cover rounded-top-3"
+                    style={{ width: '100%', height: '500px', objectFit: 'cover' }}
+                  />
+                  <div className="card-body text-start d-flex flex-column">
+                    <h5 className="card-title fw-bold">{book.title}</h5>
+                    <p className="text-secondary mb-1">Oleh: {book.author}</p>
+                    <p className="text-muted small mb-2">Tahun: {book.year}</p>
+                    <p className="card-text text-secondary flex-grow-1">
+                      {book.description}
+                    </p>
+                    <div className="d-flex justify-content-between align-items-center mt-auto">
+                      <button className="btn btn-outline-primary btn-sm">
+                        Lihat Detail
+                      </button>
+                      {book.price && (
+                        <small className="text-muted">
+                          Rp {book.price.toLocaleString()}
+                        </small>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p>Tidak ada buku yang tersedia.</p>
+        )}
+      </div>
+      {/* <div className="container my-5">
         <h2 className="pb-2 border-bottom fw-bold">Best Seller Minggu Ini</h2>
 
         <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 mt-2">
-          {/* Book 1 */}
           <div className="col">
             <div className="card shadow-sm h-100">
               <img
@@ -30,7 +96,6 @@ export default function ProductList() {
             </div>
           </div>
 
-          {/* Book 2 */}
           <div className="col">
             <div className="card shadow-sm h-100">
               <img
@@ -55,7 +120,6 @@ export default function ProductList() {
             </div>
           </div>
 
-          {/* Book 3 */}
           <div className="col">
             <div className="card shadow-sm h-100">
               <img
@@ -79,7 +143,6 @@ export default function ProductList() {
             </div>
           </div>
 
-          {/* Book 4 */}
           <div className="col">
             <div className="card shadow-sm h-100">
               <img
@@ -103,7 +166,6 @@ export default function ProductList() {
             </div>
           </div>
 
-          {/* Book 5 */}
           <div className="col">
             <div className="card shadow-sm h-100">
               <img
@@ -127,7 +189,6 @@ export default function ProductList() {
             </div>
           </div>
 
-          {/* Book 6 */}
           <div className="col">
             <div className="card shadow-sm h-100">
               <img
@@ -152,7 +213,6 @@ export default function ProductList() {
             </div>
           </div>
 
-          {/* Book 7 */}
           <div className="col">
             <div className="card shadow-sm h-100">
               <img
@@ -179,7 +239,6 @@ export default function ProductList() {
             </div>
           </div>
 
-          {/* Book 8 */}
           <div className="col">
             <div className="card shadow-sm h-100">
               <img
@@ -204,7 +263,7 @@ export default function ProductList() {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
     </>
   );
 }
